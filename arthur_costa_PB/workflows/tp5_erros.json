@@ -1,0 +1,57 @@
+{
+  "name": "Arthur Costa PB TP5 - Alertas",
+  "id": "TP5ErrorNotifier",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "id": "8dc3c91e-72f2-4e16-93a9-8b479f11f003",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Notificar falha",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "id": "188e3dfe-452a-4418-b841-8178f42e9288",
+      "position": [
+        270,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TP5_ALERT_URL }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  evento: 'tp5.workflow.failed',\n  workflow_id: $json.workflow.id,\n  execution_id: $json.execution?.id ?? null,\n  etapa: $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? null\n}) }}",
+        "options": {
+          "timeout": 5000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Notificar falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all"
+  }
+}

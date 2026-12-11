@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Estúdio Python · TP5</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell brand"><span class="mark" aria-hidden="true">&gt;_</span> Estúdio Python <span class="project">TP5</span></div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <h1>Planeje e pratique Python</h1>
+      <p>Monte uma sessão de estudo e receba feedback ao resolver um exercício.</p>
+    </header>
+    <nav class="steps" aria-label="Etapas" role="tablist">
+      <button id="tab-plan" role="tab" aria-controls="panel-plan" aria-selected="true"><span>1</span> Planejar estudo</button>
+      <button id="tab-grade" role="tab" aria-controls="panel-grade" aria-selected="false" tabindex="-1"><span>2</span> Corrigir exercício</button>
+    </nav>
+    <section class="workspace" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan">
+      <form class="card form" id="plan-form">
+        <h2>Seu pedido</h2>
+        <label>Assunto
+          <input name="assunto" value="Introdução a Python" required maxlength="200">
+        </label>
+        <label>Nível
+          <select name="nivel"><option value="iniciante">Iniciante</option><option value="intermediario">Intermediário</option><option value="avancado">Avançado</option></select>
+        </label>
+        <div class="split">
+          <label>Tempo total (min)<input type="number" name="minutos" min="1" max="10080" value="30" required></label>
+          <label>Dias<input type="number" name="dias" min="1" max="90" value="1" required></label>
+        </div>
+        <label>Preferências <span class="optional">opcional</span>
+          <textarea name="mensagem" maxlength="4000" rows="3" placeholder="Ex.: Quero praticar com um exemplo do dia a dia."></textarea>
+        </label>
+        <button class="primary" type="submit">Gerar plano</button>
+        <p class="status" id="plan-status" role="status" aria-live="polite" hidden></p>
+      </form>
+      <section class="card result" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Plano de estudos</h2>
+        <div id="plan-output" class="empty"><p>As sessões vão aparecer aqui após a geração do plano.</p></div>
+      </section>
+    </section>
+    <section class="workspace" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade" hidden>
+      <form class="card form" id="grade-form">
+        <h2>Sua submissão</h2>
+        <label>Exercício<select name="exercicio_id" id="exercise" required disabled></select></label>
+        <p id="prompt" class="prompt" aria-live="polite">Carregando exercícios…</p>
+        <label>Resposta
+          <textarea name="resposta" maxlength="6000" rows="6" required placeholder="Escreva sua resposta e explique seu raciocínio."></textarea>
+        </label>
+        <button class="primary" type="submit" disabled>Corrigir resposta</button>
+        <p class="status" id="grade-status" role="status" aria-live="polite" hidden></p>
+      </form>
+      <section class="card result" aria-labelledby="grade-heading">
+        <h2 id="grade-heading">Resultado da correção</h2>
+        <div id="grade-output" class="empty"><p>A nota e o feedback vão aparecer após a correção.</p></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
